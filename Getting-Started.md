@@ -13,6 +13,22 @@
 5. TYPE `FloWaveUS` into the MATLAB command prompt to run the program. 
   * Assumes an ultrasound screen setup file exists.
 
+### FloWave.US Source Code
+The FloWave.US Source Code folder contains the following _m-files_ (MATLAB Script Files):  
+* **FloWaveUS** - primary commands to analyze ultrasound blood flow data  
+* **UsSetup** - primary commands to calibrate FloWave.US to a specific ultrasound scanner screen configuration  
+* **BMode** - primary commands to measure vessel diameter in brightness-mode (B-Mode) ultrasound recordings  
+
+
+The **FloWaveUS** m-file requires the following _functions_ be present in the MATLAB path for operation:  
+* **FigureLoopingFcn** - loops through the individual video frames allowing the operator to define the video start frame.  
+* **FrameCalibrate** - converts pixels to units of interest (e.g. velocity, time, distance)  
+* **GapInterpolate** - creates a composite time-series of blood velocity data using a linear interpolation scheme  
+* **VesselROI** - interactively selects a rectangular region of interest (ROI) around the imaged vessel  
+* **AutoDiameter** - measures the vessel diameter within the selected ROI  
+* **Imgaussian** - applies a Gaussian image filter to enhance vessel edges (called in AutoDiameter function; written by [Dirk-Jan Kroon](https://www.mathworks.com/matlabcentral/fileexchange/25397-imgaussian) -- see associated third party license)  
+* **GInputc** - adapts the ginput cursor properties (written by [Jiro Doke](https://www.mathworks.com/matlabcentral/fileexchange/38703-custom-ginput) - see associated third party license)   
+  
 <a name="FloWaveRequire"></a>
 ## FloWave.US Requirements
 FloWave.US Software Requirements:
