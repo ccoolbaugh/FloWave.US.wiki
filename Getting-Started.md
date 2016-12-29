@@ -4,7 +4,8 @@
 3. [Screen Capture Specifications](#screencapture)
 4. [Testing Source Code](#testbuild)
 
-## Installation<a name="install"></a>
+<a name="install"></a>
+## Installation
 1. CLICK the green "**Clone or download**" button.   
 2. SELECT the "**Download ZIP**" option to download the latest program release.   
 3. SAVE the unpacked source code files into a folder directory of your choosing.  
@@ -12,13 +13,15 @@
 5. TYPE `FloWaveUS` into the MATLAB command prompt to run the program. 
   * Assumes an ultrasound screen setup file exists.
 
-## FloWave.US Requirements<a name="FloWaveRequire"></a>
+<a name="FloWaveRequire"></a>
+## FloWave.US Requirements
 FloWave.US Software Requirements:
 * [MATLAB](https://www.mathworks.com/pricing-licensing.html?prodcode=ML&intendeduse=edu): version R2011b or newer 
 
 If you are new to MATLAB, please visit the MathWorks site for [introductory tutorials](https://www.mathworks.com/help/matlab/getting-started-with-matlab.html). 
 
-## Screen Capture Specifications<a name="screencapture"></a>
+<a name="screencapture"></a>
+## Screen Capture Specifications
 **FloWave.US** analyzes digital video recordings of duplex or brightness mode (B-Mode) ultrasound screen captures. 
 
 For the best results, the screen capture should meet the following requirements:  
@@ -46,7 +49,8 @@ Other software can be used; however, the final video type (i.e. video codec) mus
 
 Please visit the DVD Video Conversion guide for more information about formatting DVD screen capture recordings to digital videos for MATLAB. 
 
-## Testing Source Code<a name="testbuild"></a>
+<a name="testbuild"></a>
+## Testing Source Code
 After downloading the FloWave.US source code, we recommend you analyze the [demonstration videos]  (https://github.com/ccoolbaugh/FloWave.US/tree/master/Demo "Demo") to get familiar with the software functions and to ensure FloWave.US will work with your computer system. 
 
 The following video recording files are provided: 
