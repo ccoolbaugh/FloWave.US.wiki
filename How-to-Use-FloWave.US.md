@@ -2,7 +2,6 @@
 1. [MATLAB Basics](#Matlab)
 2. [Creating Custom Screen Capture Settings (**UsSetup.m**)](#UsSetup)  
 i. [Brightness Mode (B-Mode) Recordings](#BModeSetup)  
-ii. [Duplex Mode Recordings ](#DuplexSetup)
 3. [FloWave.US Operation (**FloWaveUS.m**)](#FloWave)  
 i. [Starting FloWave.US](#StartFloWave)   
 ii. [Set Pixel Scaling Factors](#PixelScale)    
@@ -40,14 +39,14 @@ The _Command Window Prompt_ is the main area to enter commands, input, or run fu
 ![MatlabHome_Command](https://cloud.githubusercontent.com/assets/13425133/21555890/e4eafb10-cde1-11e6-8535-22caf2ef6f0f.png)  
 Statements can be typed after the >> symbol. After you type a command, press "ENTER" to execute the instruction.  
 
-Be careful not to include additional characters in response to an on-screen prompt. If you enter an incorrect command, you can exit the program by pressing "ctrl+C". When entering filenames, be sure to include the file type extension (e.g. ".csv", ".xls", ".jpg").  
+Casing, spelling, and spaces are important when entering commands. Additional characters or spaces will result in an error. When entering filenames, be sure to include the file type extension (e.g. ".csv", ".xls", ".jpg").  
 
 If the >> symbol is not visible, the code may be processing data. You can check the status of the code ("BUSY", "PAUSED", "READY") in the status bar in the lower left side of the screen.  
 ![MatlabHome_Status](https://cloud.githubusercontent.com/assets/13425133/21555901/f5f66246-cde1-11e6-9965-4ce711e350ba.png)  
  
 If the program is paused, the user must hit a key on the keyboard for the program to advance to the next phase.  
 
-To exit MATLAB, click on the close box ('X') in the MATLAB desktop.  
+To exit MATLAB, click on the close box ('X') in the MATLAB desktop. If you enter an incorrect command or wish to restart the program, you can exit at anytime by pressing "ctrl+C". Restart the program by entering the m-file name in the command window.   
 
 For more detailed instructions for how to use MATLAB, please refer to tutorials available at [Mathworks](www.mathworks.com).  
 
@@ -55,12 +54,59 @@ For more detailed instructions for how to use MATLAB, please refer to tutorials 
 
 <a name="UsSetup"></a>
 # Creating Custom Screen Capture Settings
+FloWave.US can analyze digital video recordings of duplex or B-mode ultrasound screen captures, but the program requires information about the video screen resolution and the ultrasound screen configuration (i.e. position of the B-mode image, position of the Doppler pulse wave spectrum, color of the Doppler pulse wave spectrum) to produce accurate results.  
+
+We recommend a custom screen capture setting file is created for each ultrasound scanner and experiment to account for possible differences in scale placement or probe settings.  
+
+## Basic Operation
+1. Open Matlab.  
+2. Add the FloWave.US Source Code folder to the Matlab **path**.  
+3. Type `UsSetup` in the command prompt and press enter.  
+* Follow the instructions displayed in the command prompt window to create the custom screen settings ("Settings.mat") file.  
+4. Save/Move the screen settings file to the FloWave.US Source Code folder for future reference by the FloWaveUS.m program.  
+![UsSetup_BasicGIF](https://cloud.githubusercontent.com/assets/13425133/21557035/35feb55a-cdec-11e6-840a-404753063760.gif)  
+
+## Setting Scale Positions
+The first phase of UsSetup.m is to define the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
+
+ROIs should be selected to include as much of the scale and its markings as possible to improve the pixel level scaling performed in FloWave.US.  
+
+1. Enlarge the figure to view the scale positions on the ultrasound screen capture image.  
+2. When you move the cursor, a colored cursor will move over the figure. The color of the cursor changes according to the scale type:  
+* Green = Velocity  
+* Red = Time  
+* Yellow = Distance  
+3. Click on 2 points on the image to define a rectangular ROI around the scale.  
+* Move the cursor to the **upper left corner** of the scale and click the left mouse button.  
+* Move the cursor to the **lower right corner** of the scale and click the right mouse button.  
+* After selecting the ROI, the cursor color will update to indicate selection of the next scale.  
+4. Repeat the ROI selection process if needed.  
+5. Review the selected ROIs for each scale. Press a key to advance through the figures.  
+6. Type a 'y' into the command prompt if the scale positions are correct or a 'n' to repeat ROI selection.  
+
+
+## Define the Doppler Pulse Wave Spectrum ROI  
+The second phase of UsSetup is to define the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting the ROI to include the entire dynamic range of all possible blood velocity values to avoid missing data during the blood velocity measurement step in FloWave.US. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
+
+1. Enlarge the figure to view the ultrasound screen capture.  
+2. When you move the mouse, a magenta cursor will move over the figure.  
+* Move the cursor to the **upper left corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
+* Move the cursor to the **lower right corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
+* **NOTE:** The complete dynamic range and time range of the Doppler Pulse Wave Spectrum must be selected to avoid errors in the blood velocity measurements.  
+4. Review the figure of the selected ROI.  
+5. Type 'y' if the Doppler Pulse Wave Spectrum ROI was selected correctly or type 'n' to repeat the selection process.  
+
+
+
+
+To adapt to a variety of ultrasound scanners and experimental conditions, a custom screen capture setting file must be created  
+
+***
 
 <a name="BModeSetup"></a>
-## Brightness Mode (B-Mode) Recordings
+## Brightness Mode (B-Mode) Recordings  
+The following video demonstrates how to create a custom screen setting file for a B-mode video recording:  
 
-<a name="DuplexSetup"></a>
-## Duplex Mode Recordings
 
 <a name="FloWave"></a>
 # FloWave.US Operation (**FloWaveUS.m**)
