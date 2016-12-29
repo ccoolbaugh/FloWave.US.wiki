@@ -26,7 +26,7 @@ The **FloWaveUS** m-file requires the following _functions_ be present in the MA
 * **GapInterpolate** - creates a composite time-series of blood velocity data using a linear interpolation scheme  
 * **VesselROI** - interactively selects a rectangular region of interest (ROI) around the imaged vessel  
 * **AutoDiameter** - measures the vessel diameter within the selected ROI  
-* **Imgaussian** - applies a Gaussian image filter to enhance vessel edges (called in AutoDiameter function; written by [Dirk-Jan Kroon](https://www.mathworks.com/matlabcentral/fileexchange/25397-imgaussian) -- see associated third party license)  
+* **Imgaussian** - applies a Gaussian image filter to enhance vessel edges (called in AutoDiameter function; written by [Dirk-Jan Kroon](https://www.mathworks.com/matlabcentral/fileexchange/25397-imgaussian) - see associated third party license)  
 * **GInputc** - adapts the ginput cursor properties (written by [Jiro Doke](https://www.mathworks.com/matlabcentral/fileexchange/38703-custom-ginput) - see associated third party license)   
   
 <a name="FloWaveRequire"></a>
