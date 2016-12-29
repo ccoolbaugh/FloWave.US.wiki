@@ -33,6 +33,7 @@ The _Current Folder_ display on the left of the home screen displays the content
  ![MatlabHome_CurrentFolder](https://cloud.githubusercontent.com/assets/13425133/21555894/eb1dd5f2-cde1-11e6-87a4-eade940021c3.png)  
  
 Right click on a folder and select the "Add to Path" option to allow MATLAB to reference a folder's contents.  
+
 **NOTE:** Result files created by FloWave.US will be listed in the current folder when the analysis is completed.  
 
 The _Command Window Prompt_ is the main area to enter commands, input, or run functions in MATLAB.  
@@ -84,6 +85,7 @@ ROIs should be selected to include as much of the scale and its markings as poss
 5. Review the selected ROIs for each scale. Press a key to advance through the figures.  
 6. Type a 'y' into the command prompt if the scale positions are correct or a 'n' to repeat ROI selection.  
 
+![UsSetup_Scales](https://cloud.githubusercontent.com/assets/13425133/21557208/77c10342-cdee-11e6-9b5a-bf152efb75f2.gif)  
 
 ## Define the Doppler Pulse Wave Spectrum ROI  
 The second phase of UsSetup is to define the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting the ROI to include the entire dynamic range of all possible blood velocity values to avoid missing data during the blood velocity measurement step in FloWave.US. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
