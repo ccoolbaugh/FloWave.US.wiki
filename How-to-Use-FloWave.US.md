@@ -29,8 +29,8 @@ The _Current Folder Menu Bar_ lists the folder location MATLAB is actively refer
 
 At startup, the default location is "Documents/MATLAB". To run a m-file or function, the file **must** be in the MATLAB folder location or added to the MATLAB **path**. Click on the "green arrow - folder" button to browse to a new folder location.
 
-The _Current Folder_ display on the left of the home screen displays the contents of the reference folder. 
-![MatlabHome_CurrentFolder](https://cloud.githubusercontent.com/assets/13425133/21555894/eb1dd5f2-cde1-11e6-87a4-eade940021c3.png)  
+The _Current Folder_ display on the left of the home screen displays the contents of the reference folder.  
+ ![MatlabHome_CurrentFolder](https://cloud.githubusercontent.com/assets/13425133/21555894/eb1dd5f2-cde1-11e6-87a4-eade940021c3.png)  
  
 Right click on a folder and select the "Add to Path" option to allow MATLAB to reference a folder's contents.  
 **NOTE:** Result files created by FloWave.US will be listed in the current folder when the analysis is completed.  
