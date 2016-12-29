@@ -101,7 +101,7 @@ The second phase of UsSetup is to define the location of the Doppler Pulse Wave 
 
 
 
-To adapt to a variety of ultrasound scanners and experimental conditions, a custom screen capture setting file must be created  
+
 
 ***
 
