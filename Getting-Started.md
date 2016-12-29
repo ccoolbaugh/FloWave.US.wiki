@@ -28,7 +28,7 @@ If you are new to MATLAB, please visit the MathWorks site for [introductory tuto
 ***
 
 <a name="Source"></a>
-### FloWave.US Source Code
+## FloWave.US Source Code
 The FloWave.US Source Code folder contains the following _m-files_ (MATLAB Script Files):  
 * **FloWaveUS** - primary commands to analyze ultrasound blood flow data  
 * **UsSetup** - primary commands to calibrate FloWave.US to a specific ultrasound scanner screen configuration  
