@@ -226,6 +226,7 @@ Due to this processing method, the selection of the video start frame is essenti
 
 <a name="Velocity"></a>
 ## Set Blood Velocity Event Markers
+In this section of the program, the operator uses an interactive cursor to define times in the velocity time series associated with specific events (e.g. baseline, muscle contraction, recovery). It is also helpful to use this tool if the velocity time series experiences a change in the waveform shape (e.g. following a cuff release) or waveform frequency (e.g. during exercise). The time points identified also determine the image frame used to detect vessel diameter in the next portion of the program. 
 
 <a name="Diameter"></a>
 ## Measuring Vessel Diameter
