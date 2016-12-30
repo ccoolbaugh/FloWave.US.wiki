@@ -5,7 +5,7 @@ i. [Brightness Mode (B-Mode) Recordings](#BModeSetup)
 3. [FloWave.US Operation (**FloWaveUS.m**)](#FloWave)  
 i. [Starting FloWave.US](#StartFloWave)   
 ii. [Set Pixel Scaling Factors](#PixelScale)    
-iii. [Select the Start Frame for the Video](#StartFrame)  
+iii. [Select the Video Start Frame for the Video](#StartFrame)  
 iv. [Set Blood Velocity Event Markers](#Velocity)  
 v. [Measuring Vessel Diameter](#Diameter)  
 vi. [Beat-to-Beat Analysis](#Beat)  
@@ -205,7 +205,7 @@ Interactive pixel scaling allows FloWave.US to adapt to different ultrasound set
 ![FloWave_Scales](https://cloud.githubusercontent.com/assets/13425133/21573493/9f99b6f4-ceaa-11e6-97a6-742c8227d2cd.gif)  
 
 <a name="StartFrame"></a>
-## Select the StartFrame for the Video  
+## Select the Start Video Start Frame  
 To expedite processing, FloWave.US samples information only when the Doppler pulse wave spectrum displays new content (i.e. the duration of the Doppler sweep speed). In the provided muscle contraction demo video, the pulse wave spectrum updates every 6 seconds, the video frame rate is 30 frames per second, and the number of video frames between complete screen updates is 180 frames (30 frames per second x 6 seconds per update). Thus, FloWave.US extracts data on the first video frame and advances 180 frames before extracting the next set of data (i.e. 1, 181, 361, 541, etc.).  
 
 Due to this processing method, the selection of the video start frame is essential to reducing error. Many video editing programs, however, only enable videos to be cropped to a certain time point rather than a specific video frame. To refine the video editing, we designed the following portion of the FloWave.US code to allow the user to visualize the individual frames of the video and choose the precise start frame.  
