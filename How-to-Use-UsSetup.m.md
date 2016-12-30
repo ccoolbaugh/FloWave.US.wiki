@@ -1,4 +1,3 @@
-# Creating Custom Screen Capture Settings
 FloWave.US can analyze digital video recordings of duplex or B-mode ultrasound screen captures, but the program requires information about the video screen resolution and the ultrasound screen configuration (i.e. position of the B-mode image, position of the Doppler pulse wave spectrum, color of the Doppler pulse wave spectrum) to produce accurate results.  
 
 We recommend creating a custom screen capture setting file for each ultrasound scanner and experiment to account for possible differences in scale placement or probe settings.  
