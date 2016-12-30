@@ -7,9 +7,6 @@
 6. [Beat-to-Beat Analysis](#Beat)  
 7. [Data Summary](#Data) 
 
-3. [Measuring Vessel Diameter in B-Mode Recordings (**BMode.m**)](#BMode)  
-4. [Error/Bug Reporting](#Bugs)
-
 ***
 
 FloWaveUS.m contains the primary commands needed to measure blood velocity and vessel diameter to calculate blood flow and other vascular health parameters. The main features of FloWave.US include: blood velocity measurement, semi-automated vessel diameter measurement, and beat-to-beat analysis of velocity, blood flow, and shear rate.  
