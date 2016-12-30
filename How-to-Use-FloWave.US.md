@@ -23,26 +23,26 @@ The following is a basic view of MATLAB when the program is first opened (your v
 
 ![MatlabHome](https://cloud.githubusercontent.com/assets/13425133/21555886/d8c0290a-cde1-11e6-91a7-fce157658616.png)  
 
-The _Current Folder Menu Bar_ lists the folder location MATLAB is actively referencing. 
+The _Current Folder Menu Bar_ lists the folder location MATLAB is actively referencing.At startup, the default location is "Documents/MATLAB".  
 
 ![MatlabHome_Path](https://cloud.githubusercontent.com/assets/13425133/21555897/f1962e0c-cde1-11e6-80cd-69d53e447cfa.png)  
 
-At startup, the default location is "Documents/MATLAB". To run a m-file or function, the file **must** be in the MATLAB folder location or added to the MATLAB **path**. Click on the "green arrow - folder" button to browse to a new folder location.
+To run a m-file or function, the file **must** be in the MATLAB folder location or added to the MATLAB **path**. Click on the "green arrow - folder" button to browse to a new folder location. 
 
 The _Current Folder_ display on the left of the home screen displays the contents of the reference folder.  
  ![MatlabHome_CurrentFolder](https://cloud.githubusercontent.com/assets/13425133/21555894/eb1dd5f2-cde1-11e6-87a4-eade940021c3.png)  
  
-Right click on a folder and select the "Add to Path" option to allow MATLAB to reference a folder's contents.  
+Right click on a folder and select "Add to Path" option to allow MATLAB to reference the folder's contents.  
 
 **NOTE:** Result files created by FloWave.US will be listed in the current folder when the analysis is completed.  
 
-The _Command Window Prompt_ is the main area to enter commands, input, or run functions in MATLAB.  
+Commands, input, or file names can be entered into the _Command Window Prompt_.  
 ![MatlabHome_Command](https://cloud.githubusercontent.com/assets/13425133/21555890/e4eafb10-cde1-11e6-8535-22caf2ef6f0f.png)  
-  Statements can be typed after the >> symbol. After you type a command, press "ENTER" to execute the instruction.  
 
-Casing, spelling, and spaces are important when entering commands. Additional characters or spaces will result in an error. When entering filenames, be sure to include the file type extension (e.g. ".csv", ".xls", ".jpg").  
+Statements can be typed after the >> symbol. After you type a command, press "ENTER" to execute the instruction. Casing, spelling, and spaces are important when entering commands. Additional characters or spaces will result in an error. When entering filenames, be sure to include the file type extension (e.g. ".csv", ".xls", ".jpg").  
 
 If the >> symbol is not visible, the code may be processing data. You can check the status of the code ("BUSY", "PAUSED", "READY") in the status bar in the lower left side of the screen.  
+
 ![MatlabHome_Status](https://cloud.githubusercontent.com/assets/13425133/21555901/f5f66246-cde1-11e6-9965-4ce711e350ba.png)  
    
 If the program is paused, the user must hit a key on the keyboard for the program to advance to the next phase.  
@@ -63,16 +63,17 @@ We recommend creating a custom screen capture setting file for each ultrasound s
 1. Open Matlab.  
 2. Add the FloWave.US Source Code folder to the Matlab **path**.  
 3. Type `UsSetup` in the command prompt and press enter.  
-* Follow the instructions displayed in the command prompt window to create the custom screen settings ("Settings.mat") file.  
-4. Save/Move the screen settings file to the FloWave.US Source Code folder for future reference by the FloWaveUS.m program.  
+* Follow the instructions displayed in the command prompt window to create the custom screen settings file.  
+4. Save/Move the screen settings file to the Source Code folder for future reference by FloWave.US.  
+
 ![UsSetup_BasicGIF](https://cloud.githubusercontent.com/assets/13425133/21557035/35feb55a-cdec-11e6-840a-404753063760.gif)  
 
 ## Setting Scale Positions
-The first phase of UsSetup.m is to define the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
+The first step in UsSetup defines the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
 
 ROIs should be selected to include as much of the scale and its markings as possible to improve the pixel level scaling performed in FloWave.US.  
 
-1. Enlarge the figure to view the scale positions on the ultrasound screen capture image.  
+1. Enlarge the ultrasound screen capture image to view the scale positions.  
 2. When you move the cursor, a colored cursor will move over the figure. The color of the cursor changes according to the scale type:  
 * Green = Velocity  
 * Red = Time  
@@ -98,6 +99,23 @@ The second phase of UsSetup is to define the location of the Doppler Pulse Wave 
 4. Review the figure of the selected ROI.  
 5. Type 'y' if the Doppler Pulse Wave Spectrum ROI was selected correctly or type 'n' to repeat the selection process.  
 
+![UsSetup_Pulse](https://cloud.githubusercontent.com/assets/13425133/21559240/4985f468-ce0e-11e6-863d-835319d6f578.gif)  
+
+## Setting the Zero Velocity Color Profile  
+FloWave.US measures blood velocity by detecting the color profile of velocity pixels in the Doppler pulse wave spectrum. Some ultrasound scanners use a baseline to indicate the zero velocity position in the Doppler pulse wave spectrum. If a zero velocity baseline exists, the color of the line must be identified to avoid errors during the blood velocity measurement.  
+
+1. Enlarge the ultrasound screen capture image to view the pulse wave data.  
+2. When you move the mouse, a teal cursor will move over the figure.  
+3. Click on 5 positions on the baseline (shown in the example as a yellow horizontal line) to define the color profile associated with zero velocity.  
+* **Note:** Vary the color positions to allow for a broad color profile range.  
+* **Note:** Be careful to not deviate the vertical position of the cursor as blurred pixels may distort the selected color. The selected cursor positions are displayed in the upper left corner of the figure in a yellow box as a reference.  
+4. The average red, green, blue pixel values for the 5 selected points are displayed in the command prompt. This value can be stored as a reference should errors occur with the velocity values measured with FloWave.US.  
+5. Type 'y' if the color profile is correct or type 'n' to repeat the process.  
+
+![UsSetup_Zero](https://cloud.githubusercontent.com/assets/13425133/21559516/26e21e6e-ce13-11e6-926e-23791d44e25d.gif)  
+
+## Setting the Blood Velocity Pixel Color Profile  
+   
 
 
 
