@@ -131,6 +131,21 @@ FloWave.US uses the color profile of the pixels in the Doppler pulse wave spectr
 6. A figure of the extracted pixel intensities based on the new TAMean color threshold is displayed. The TAMean color ratios are also displayed in the command window as a reference.  
 7. In the menu, you can choose to keep the "new" or the "default" parameters or to "repeat" the selection process.  
 
+![UsSetup_TAMean](https://cloud.githubusercontent.com/assets/13425133/21569667/909b7bc2-ce84-11e6-8e4f-87f947c9b661.gif)  
+
+**Raw** should be used if the ultrasound screen capture displays a gray scale or black/white scale of the Doppler pulse wave spectrum. For this case, FloWave.US searches for pixels within a set gray scale threshold. If the default gray scale threshold does not work well, you can choose a new threshold.   
+
+**Note:** When using the raw velocity option in FloWave.US, the zero velocity baseline is removed after the detection of the pixel colors and before the calculation of the velocity time series.    
+
+1. A figure of pulse wave spectrum detected with the default gray scale threshold is displayed.  
+  * **Note:** The data extraction displays the intensity of the pixels not the recreated time series. If the waveforms are sparsely populated, the velocity time series will be difficult to recreate.  
+2. Type 'y' if the default settings are appropriate or type 'n' to select a new color profile.  
+3. A series of figures will be displayed showing the original image (top) and the detected pulse wave spectrum (bottom) according to different gray scale thresholds.  
+  * Write down the threshold that best detects the pulse wave spectrum.  
+  * The default gray threshold is 30.  
+5. Type the new gray threshold value into the command window prompt and press enter.   
+
+
 
    
 
