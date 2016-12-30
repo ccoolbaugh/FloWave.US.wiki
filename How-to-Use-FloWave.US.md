@@ -63,7 +63,7 @@ We recommend creating a custom screen capture setting file for each ultrasound s
 1. Open Matlab.  
 2. Add the FloWave.US Source Code folder to the Matlab **path**.  
 3. Type `UsSetup` in the command prompt and press enter.  
-* Follow the instructions displayed in the command prompt window to create the custom screen settings file.  
+  * Follow the instructions displayed in the command prompt window to create the custom screen settings file.
 4. Save/Move the screen settings file to the Source Code folder for future reference by FloWave.US.  
 
 ![UsSetup_BasicGIF](https://cloud.githubusercontent.com/assets/13425133/21557035/35feb55a-cdec-11e6-840a-404753063760.gif)  
@@ -75,13 +75,13 @@ ROIs should be selected to include as much of the scale and its markings as poss
 
 1. Enlarge the ultrasound screen capture image to view the scale positions.  
 2. When you move the cursor, a colored cursor will move over the figure. The color of the cursor changes according to the scale type:  
-* Green = Velocity  
-* Red = Time  
-* Yellow = Distance  
+  * Green = Velocity  
+  * Red = Time  
+  * Yellow = Distance  
 3. Click on 2 points on the image to define a rectangular ROI around the scale.  
-* Move the cursor to the **upper left corner** of the scale and click the left mouse button.  
-* Move the cursor to the **lower right corner** of the scale and click the right mouse button.  
-* After selecting the ROI, the cursor color will update to indicate selection of the next scale.  
+  * Move the cursor to the **upper left corner** of the scale and click the left mouse button.  
+  * Move the cursor to the **lower right corner** of the scale and click the right mouse button.  
+  * After selecting the ROI, the cursor color will update to indicate selection of the next scale.  
 4. Repeat the ROI selection process if needed.  
 5. Review the selected ROIs for each scale. Press a key to advance through the figures.  
 6. Type a 'y' into the command prompt if the scale positions are correct or a 'n' to repeat ROI selection.  
@@ -93,9 +93,9 @@ The second phase of UsSetup is to define the location of the Doppler Pulse Wave 
 
 1. Enlarge the figure to view the ultrasound screen capture.  
 2. When you move the mouse, a magenta cursor will move over the figure.  
-* Move the cursor to the **upper left corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
-* Move the cursor to the **lower right corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
-* **NOTE:** The complete dynamic range and time range of the Doppler Pulse Wave Spectrum must be selected to avoid errors in the blood velocity measurements.  
+  * Move the cursor to the **upper left corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
+  * Move the cursor to the **lower right corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
+  * **NOTE:** The complete dynamic range and time range of the Doppler Pulse Wave Spectrum must be selected to avoid errors in the blood velocity measurements.  
 4. Review the figure of the selected ROI.  
 5. Type 'y' if the Doppler Pulse Wave Spectrum ROI was selected correctly or type 'n' to repeat the selection process.  
 
@@ -107,8 +107,8 @@ FloWave.US measures blood velocity by detecting the color profile of velocity pi
 1. Enlarge the ultrasound screen capture image to view the pulse wave data.  
 2. When you move the mouse, a teal cursor will move over the figure.  
 3. Click on 5 positions on the baseline (shown in the example as a yellow horizontal line) to define the color profile associated with zero velocity.  
-* **Note:** Vary the color positions to allow for a broad color profile range.  
-* **Note:** Be careful to not deviate the vertical position of the cursor as blurred pixels may distort the selected color. The selected cursor positions are displayed in the upper left corner of the figure in a yellow box as a reference.  
+  * **Note:** Vary the color positions to allow for a broad color profile range.  
+  * **Note:** Be careful to not deviate the vertical position of the cursor as blurred pixels may distort the selected color. The selected cursor positions are displayed in the upper left corner of the figure in a yellow box as a reference.  
 4. The average red, green, blue pixel values for the 5 selected points are displayed in the command prompt. This value can be stored as a reference should errors occur with the velocity values measured with FloWave.US.  
 5. Type 'y' if the color profile is correct or type 'n' to repeat the process.  
 
