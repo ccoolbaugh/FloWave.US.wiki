@@ -19,7 +19,7 @@ FloWave.US is designed to do the following:
 ## How does FloWave.US work?<a name="how"></a>
 Although Doppler ultrasound is widely used to measure blood flow and vessel diameter, few commercial ultrasound vendors support raw data export formats needed for research applications. To circumvent this restriction, FloWave.US analyzes digital video recordings of duplex or brightness mode (B-mode) ultrasound screen captures. On-screen scales allow pixels to be calibrated and recreate the information of interest (e.g. velocity, distance, time).
 
-Learn more about How to Use FloWave.US. 
+Learn more about [How to Use FloWave.US](https://github.com/ccoolbaugh/FloWave.US/wiki/How-to-Use-FloWave.US). 
 
 <a name="equip"></a>
 ## What ultrasound equipment can be used with FloWave.US?<a name="equip"></a>
