@@ -1,7 +1,7 @@
 ## Contents  
 1. [Starting FloWave.US](#StartFloWave)   
 2. [Set Pixel Scaling Factors](#PixelScale)    
-3. [Select the Video Start Frame for the Video](#StartFrame)  
+3. [Select the Video Start Frame](#StartFrame)  
 4. [Set Blood Velocity Event Markers](#Velocity)  
 5. [Measuring Vessel Diameter](#Diameter)  
 6. [Beat-to-Beat Analysis](#Beat)  
