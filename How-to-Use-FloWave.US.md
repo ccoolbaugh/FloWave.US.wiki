@@ -220,14 +220,30 @@ Due to this processing method, the selection of the video start frame is essenti
 5. The start frame selected will be displayed in the command prompt.  
 6. Type 'y' if the correct frame was selected or 'n' to repeat the frame selection process (as many times as needed).  
 
-  
-
-
+![FloWave_Frame](https://cloud.githubusercontent.com/assets/13425133/21574042/c29da960-ceb1-11e6-8f19-3676d3cef4e3.gif)  
 
 <a name="Velocity"></a>
 ## Set Blood Velocity Event Markers
-In this section of the program, the operator uses an interactive cursor to define times in the velocity time series associated with specific events (e.g. baseline, muscle contraction, recovery). It is also helpful to use this tool if the velocity time series experiences a change in the waveform shape (e.g. following a cuff release) or waveform frequency (e.g. during exercise). The time points identified also determine the image frame used to detect vessel diameter in the next portion of the program. 
+In this section of the program, the operator uses an interactive cursor to define time points in the velocity time series associated with specific events. It is also helpful to use this tool to mark sections where the velocity time series experiences a change in waveform shape (e.g. biphasic to triphasic) or waveform frequency (e.g. during exercise).  
 
+Time points identified in this portion of the program are also used to determine the video frame used for vessel diameter measurement. If the time point is associated with probe movement or a period of time when the vessel walls are not clearly visible (e.g. during cuff occlusion), it may be difficult to select an ROI around the vessel.  
+
+1. Select the velocity color extraction method: TAMean (automated color overlay) or Raw (gray scale pulse wave data) in the menu.  
+  * **Note:** The velocity color extraction method must match the color profile method chosen when creating the ultrasound screen settings file in UsSetup.m.  
+2. Enlarge the figure of the composite velocity time series will be displayed.  
+3. Use the mouse cursor to click on the data at points associated with the **end of a data section**. Press enter when you have selected the final time point for the data set. The figure will automatically close.    
+  * **Example:** Baseline = time 0 - 30 s; Muscle Contraction = time 30 - 32 s; Recovery = 32-60s. You would click 3 times @ t = 30 s, t = 32 s, and t = 60 s resulting in 3 data epochs.  
+  * **Note:** The time point selected must be within the data set. For example, if the total number of data points is 1000, you should be careful not to select a data point at 1001 on the x axis. If a point outside the data range is selected, an error will occur stopping the program.  
+  * **Note:** The cursor logs only the x axis position not the y axis; therefore, you can move the cursor anywhere along the y scale during the time point selection.  
+4. Check the number of selected epochs (displayed on the command prompt) agrees with the number of mouse clicks made in the figure.  
+5. A series of figures will be displayed to show the portions of velocity data included in each time period or epoch.  
+  * Inspect the figure to determine if each epoch was selected correctly (hit a key to advance to the next figure).  
+  * Type 'y' or 'n' to indicate the number of epochs was correct.  
+    * If 'y', the program will advance to the next analysis step.  
+    * If 'n', repeat selection of the time event markers. This step can be repeated as many times as needed.  
+
+![FloWave_Epoch](https://cloud.githubusercontent.com/assets/13425133/21574224/e50a7cfa-ceb4-11e6-9d65-090d6b7408e1.gif)  
+ 
 <a name="Diameter"></a>
 ## Measuring Vessel Diameter
 
