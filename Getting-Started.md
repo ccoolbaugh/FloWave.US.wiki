@@ -14,7 +14,6 @@
 3. SAVE the unpacked source code files into a folder directory of your choosing.  
 4. OPEN **MATLAB** and set the working directory to the location of your downloaded files.   
 5. TYPE `FloWaveUS` into the MATLAB command prompt to run the program. 
-  * Assumes an ultrasound screen setup file exists.
 
 ***
 
