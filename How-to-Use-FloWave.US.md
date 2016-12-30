@@ -69,7 +69,7 @@ We recommend creating a custom screen capture setting file for each ultrasound s
 ![UsSetup_BasicGIF](https://cloud.githubusercontent.com/assets/13425133/21557035/35feb55a-cdec-11e6-840a-404753063760.gif)  
 
 ## Setting Scale Positions
-First, UsSetup defines the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
+UsSetup defines the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
 
 ROIs should be selected to include as much of the scale and its markings as possible to improve the pixel level scaling performed in FloWave.US.  
 
@@ -89,7 +89,7 @@ ROIs should be selected to include as much of the scale and its markings as poss
 ![UsSetup_Scales](https://cloud.githubusercontent.com/assets/13425133/21557208/77c10342-cdee-11e6-9b5a-bf152efb75f2.gif)  
 
 ## Define the Doppler Pulse Wave Spectrum ROI  
-Second, UsSetup defines the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting this ROI to include the entire range of all possible blood velocity values. Cropping the time scale or velocity scale will result in missed data and inaccurate blood velocity measurements in FloWaveUS.m. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
+UsSetup defines the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting this ROI to include the entire range of all possible blood velocity values. Cropping the time scale or velocity scale will result in missed data and inaccurate blood velocity measurements in FloWaveUS.m. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
 
 1. Enlarge the figure to view the ultrasound screen capture.  
 2. When you move the mouse, a magenta cursor will move over the figure.  
@@ -163,9 +163,16 @@ New screen setting files are saved as a MATLAB file (.mat file extension). This 
 ## Brightness Mode (B-Mode) Recordings  
 The following video demonstrates how to create a custom screen setting file for a B-mode video recording:  
 
+  
+
+
+***
 
 <a name="FloWave"></a>
 # FloWave.US Operation (**FloWaveUS.m**)
+FloWaveUS.m contains the primary commands needed to measure blood velocity and vessel diameter to calculate blood flow and other vascular health parameters. The main features of FloWave.US include: blood velocity measurement, semi-automated vessel diameter measurement, and beat-to-beat analysis of velocity, blood flow, and shear rate.  
+
+**Disclaimer:** The accuracy of FloWave.US is highly susceptible to the quality of the ultrasound screen capture images. Careful selection of ultrasound settings (e.g. pulse repetition frequency, diameter zoom, probe frequency, etc.) is vital to increase the amount of information contained in the screen capture pixels and reduce error in the final calculated results. Motion artifacts due to probe movements or experimental conditions (e.g. muscle contractions) will also negatively impact the measurements.  
 
 <a name="StartFloWave"></a>
 ## Starting FloWave.US
