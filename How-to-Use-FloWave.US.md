@@ -143,15 +143,19 @@ FloWave.US uses the color profile of the pixels in the Doppler pulse wave spectr
 3. A series of figures will be displayed showing the original image (top) and the detected pulse wave spectrum (bottom) according to different gray scale thresholds.  
   * Write down the threshold that best detects the pulse wave spectrum.  
   * The default gray threshold is 30.  
-5. Type the new gray threshold value into the command window prompt and press enter.   
+5. Type the new gray threshold value into the command window prompt and press enter.  
 
+![UsSetup_Raw](https://cloud.githubusercontent.com/assets/13425133/21569866/579cdb84-ce86-11e6-8484-ae86fa8754ee.gif)  
 
+## Saving Custom Screen Settings  
+New screen setting files are saved as a MATLAB file (.mat file extension). This _.mat_ file is loaded at the start of FloWaveUS.m and used to tell the program the location of the calibration scales and expected color profile for the pulse wave spectrum. Setting files can have unique names; however, the name should not include spaces.  
 
-   
+1. Type the desired filename into the command window prompt to save the screen settings file.  
+  * **Note:** The filename must include the extension (*.mat).  
+  * **Note:** The screen settings file must be stored in a folder referenced in the MATLAB path or an error will occur when typing the filename in FloWaveUS.   
+2. To create a new screen settings file, type `UsSetup` into the command window prompt.  
 
-
-
-
+![UsSetup_Save](https://cloud.githubusercontent.com/assets/13425133/21569921/bdfb4104-ce86-11e6-8390-b4306b62318b.gif)  
 
 ***
 
