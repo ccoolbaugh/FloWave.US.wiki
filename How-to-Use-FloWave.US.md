@@ -163,7 +163,7 @@ New screen setting files are saved as a MATLAB file (.mat file extension). This 
 ## Brightness Mode (B-Mode) Recordings  
 The following video demonstrates how to create a custom screen setting file for a B-mode video recording:  
 
-![UsSetup_BMode](https://cloud.githubusercontent.com/assets/13425133/21572463/a41e0560-ce9e-11e6-9d61-93a75c3b8e13.gif)    
+![UsSetup_BMode](https://cloud.githubusercontent.com/assets/13425133/21573373/4358d2ea-cea9-11e6-85ec-d0e0c3bf3b0b.gif)    
 
 ***
 
@@ -186,9 +186,8 @@ FloWaveUS.m contains the primary commands needed to measure blood velocity and v
 7. Inspect the first frame of the video and type the maximum value in the Doppler pulse wave time scale in the command prompt.  
   * In the demo video, the maximum time value is 6 seconds. This is the amount of time required for the Doppler pulse wave spectrum to update to a completely new data set.  
 
- 
- 
-
+![FloWave_Start](https://cloud.githubusercontent.com/assets/13425133/21573452/0fe07340-ceaa-11e6-97d3-2d3d43c8661d.gif)  
+  
 <a name="PixelScale"></a>
 ## Set Pixel Scaling Factors
 Interactive pixel scaling allows FloWave.US to adapt to different ultrasound settings (e.g. pulse repetition frequency, Doppler sweep speed, or diameter zoom) that may change during an experiment. FloWave.US will present an image of the on-screen calibration scale (e.g. velocity, time, diameter). The user will click on 2 points representing the extremes of the scale and enter a scaling factor between the points into the command prompt. The calibration function will calculate the scaling factor to convert the number of pixels into the unit of interest.  
@@ -203,11 +202,27 @@ Interactive pixel scaling allows FloWave.US to adapt to different ultrasound set
 6. Repeat the calibration steps for each figure/scale.  
 7. After the third scale, you can repeat the calibrations if needed (e.g. an incorrect scaling factor was entered). Type 'y' or 'n' into the command prompt to either repeat the calibrations or advance to the next step in the code, respectively.  
 
+![FloWave_Scales](https://cloud.githubusercontent.com/assets/13425133/21573493/9f99b6f4-ceaa-11e6-97a6-742c8227d2cd.gif)  
+
+<a name="StartFrame"></a>
+## Select the StartFrame for the Video  
+To expedite processing, FloWave.US samples information only when the Doppler pulse wave spectrum displays new content (i.e. the duration of the Doppler sweep speed). In the provided muscle contraction demo video, the pulse wave spectrum updates every 6 seconds, the video frame rate is 30 frames per second, and the number of video frames between complete screen updates is 180 frames (30 frames per second x 6 seconds per update). Thus, FloWave.US extracts data on the first video frame and advances 180 frames before extracting the next set of data (i.e. 1, 181, 361, 541, etc.).  
+
+Due to this processing method, the selection of the video start frame is essential to reducing error. Many video editing programs, however, only enable videos to be cropped to a certain time point rather than a specific video frame. To refine the video editing, we designed the following portion of the FloWave.US code to allow the user to visualize the individual frames of the video and choose the precise start frame.  
+
+**Note:** The start frame should be selected to include a complete update of the Doppler pulse wave spectrum. We recommend testing the demo video (DemoMuscleContraction.mov) to see how the pulse wave data looks around frame # 350-370. For this video, we would use a start frame of #361.  
+
+1. The following message is displayed in the command window prompt prior to the first frame selection: _"An animation of the video frames will be displayed. Press the spacebar to stop the video at the desired start frame (i.e. a full pulse wave update). Paused. Press any key to continue."_  
+2. Press a key on the keyboard to start the animated video.  
+3. An animated figure will be displayed. The figure will increment through each video frame and update the frame number in the title of the figure.  
+4. Press the spacebar to stop the animation when the screen shows a complete update of the pulse wave data.  
+  * **Note:** Enlarge the figure to better visualize the Doppler pulse wave spectrum. If the screen is updating from left to right, you can check for blurring on the left most side of the screen (an indication the video overlapped and was stopped too late).  
+5. The start frame selected will be displayed in the command prompt.  
+6. Type 'y' if the correct frame was selected or 'n' to repeat the frame selection process (as many times as needed).  
+
   
 
 
-<a name="StartFrame"></a>
-## Select the StartFrame for the Video
 
 <a name="Velocity"></a>
 ## Set Blood Velocity Event Markers
