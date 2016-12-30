@@ -49,7 +49,7 @@ If the program is paused, the user must hit a key on the keyboard for the progra
 
 To exit MATLAB, click on the close box ('X') in the MATLAB desktop. If you enter an incorrect command or wish to restart the program, you can exit at anytime by pressing "ctrl+C". Restart the program by entering the m-file name in the command window.   
 
-For more detailed instructions for how to use MATLAB, please refer to tutorials available at [Mathworks](www.mathworks.com).  
+For more detailed instructions about using MATLAB, please refer to tutorials available at [Mathworks](www.mathworks.com).  
 
 ***
 
@@ -69,7 +69,7 @@ We recommend creating a custom screen capture setting file for each ultrasound s
 ![UsSetup_BasicGIF](https://cloud.githubusercontent.com/assets/13425133/21557035/35feb55a-cdec-11e6-840a-404753063760.gif)  
 
 ## Setting Scale Positions
-The first step in UsSetup defines the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
+First, UsSetup defines the location of the ultrasound manufacturer scales. The position of these scales depends on the screen capture video resolution. Choosing the B-mode or Duplex option will determine the number/type of scale position region of interests (ROIs) that need to be defined. B-mode requires only the position of the distance scale. Duplex requires the position of the velocity, time, and distance scales.   
 
 ROIs should be selected to include as much of the scale and its markings as possible to improve the pixel level scaling performed in FloWave.US.  
 
@@ -89,21 +89,21 @@ ROIs should be selected to include as much of the scale and its markings as poss
 ![UsSetup_Scales](https://cloud.githubusercontent.com/assets/13425133/21557208/77c10342-cdee-11e6-9b5a-bf152efb75f2.gif)  
 
 ## Define the Doppler Pulse Wave Spectrum ROI  
-The second phase of UsSetup is to define the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting the ROI to include the entire dynamic range of all possible blood velocity values to avoid missing data during the blood velocity measurement step in FloWave.US. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
+Second, UsSetup defines the location of the Doppler Pulse Wave Spectrum Data. Care should be taken when selecting this ROI to include the entire range of all possible blood velocity values. Cropping the time scale or velocity scale will result in missed data and inaccurate blood velocity measurements in FloWaveUS.m. Inclusion of scale tick marks (i.e. time, velocity) will result in errors when measuring blood velocity.  
 
 1. Enlarge the figure to view the ultrasound screen capture.  
 2. When you move the mouse, a magenta cursor will move over the figure.  
   * Move the cursor to the **upper left corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
   * Move the cursor to the **lower right corner** of the Doppler Pulse Wave Spectrum area and click the left mouse button.  
-  * **NOTE:** The complete dynamic range and time range of the Doppler Pulse Wave Spectrum must be selected to avoid errors in the blood velocity measurements.  
+  * **NOTE:** The complete velocity and time range of the Doppler Pulse Wave Spectrum must be selected to avoid errors in the blood velocity measurements.  
 4. Review the figure of the selected ROI.  
 5. Type 'y' if the Doppler Pulse Wave Spectrum ROI was selected correctly or type 'n' to repeat the selection process.  
 
 ![UsSetup_Pulse](https://cloud.githubusercontent.com/assets/13425133/21559240/4985f468-ce0e-11e6-863d-835319d6f578.gif)  
 
 ## Setting the Zero Velocity Color Profile  
-FloWave.US measures blood velocity by detecting the color profile of velocity pixels in the Doppler pulse wave spectrum. Some ultrasound scanners use a baseline to indicate the zero velocity position in the Doppler pulse wave spectrum. If a zero velocity baseline exists, the color of the line must be identified to avoid errors during the blood velocity measurement.  
-
+FloWave.US measures blood velocity by detecting the color profile of velocity pixels in the Doppler pulse wave spectrum. Some ultrasound scanners use a baseline to indicate the zero velocity position in the Doppler pulse wave spectrum. If a zero velocity baseline exists, the color of the line must be identified to avoid errors during the blood velocity measurement. If your ultrasound scanner does not use a zero velocity position, this step can be skipped.  
+  
 1. Enlarge the ultrasound screen capture image to view the pulse wave data.  
 2. When you move the mouse, a teal cursor will move over the figure.  
 3. Click on 5 positions on the baseline (shown in the example as a yellow horizontal line) to define the color profile associated with zero velocity.  
@@ -115,6 +115,23 @@ FloWave.US measures blood velocity by detecting the color profile of velocity pi
 ![UsSetup_Zero](https://cloud.githubusercontent.com/assets/13425133/21559516/26e21e6e-ce13-11e6-926e-23791d44e25d.gif)  
 
 ## Setting the Blood Velocity Pixel Color Profile  
+FloWave.US uses the color profile of the pixels in the Doppler pulse wave spectrum to recreate the blood velocity time series. Two options are available to define the color profile of the pulse wave spectrum pixels: TAMean or Raw.  
+
+**TAMean** should be used if the ultrasound screen capture displays a real-time color overlay calculation (e.g. Time Averaged Mean velocity) on the pulse wave spectrum. Our GE Logiq Book e ultrasound scanner, displays the TAMean calculation as a teal line over the gray pulse wave spectrum (as seen in the Demo Muscle Contraction video). The default color detection threshold used in FloWave.US can be tested with your video. If the default does a poor job, the color threshold can be redefined.  
+
+**Note:** The zero velocity baseline color is removed from the image to prevent velocity measurement errors. These gaps in the data are corrected with a linear interpolation scheme in FloWave.US after the pixel colors are detected.  
+
+1. A figure of TAMean velocity data detected with the default color threshold is displayed.  
+  * **Note:** The data extraction displays the intensity of the pixels not the recreated time series. If the waveforms are sparsely populated, the velocity time series will be difficult to recreate.  
+2. Type 'y' if the default settings are appropriate or type 'n' to select a new color profile.  
+3. Enlarge the figure to view the pulse wave data.  
+4. When you move the mouse, a red cursor will move over the figure.  
+5. Click on 10 positions on the calculated TAMean velocity (shown as the teal line) to define the color profile.  
+  * **Note:** Click on various positions with blurring to allow for a broad color profile threshold.  
+6. A figure of the extracted pixel intensities based on the new TAMean color threshold is displayed. The TAMean color ratios are also displayed in the command window as a reference.  
+7. In the menu, you can choose to keep the "new" or the "default" parameters or to "repeat" the selection process.  
+
+
    
 
 
