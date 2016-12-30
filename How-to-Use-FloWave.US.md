@@ -12,8 +12,6 @@
 
 ***
 
-<a name="FloWave"></a>
-# FloWave.US Operation (**FloWaveUS.m**)
 FloWaveUS.m contains the primary commands needed to measure blood velocity and vessel diameter to calculate blood flow and other vascular health parameters. The main features of FloWave.US include: blood velocity measurement, semi-automated vessel diameter measurement, and beat-to-beat analysis of velocity, blood flow, and shear rate.  
 
 **Disclaimer:** The accuracy of FloWave.US is highly susceptible to the quality of the ultrasound screen capture images. Careful selection of ultrasound settings (e.g. pulse repetition frequency, diameter zoom, probe frequency, etc.) is vital to increase the amount of information contained in the screen capture pixels and reduce error in the final calculated results. Motion artifacts due to probe movements or experimental conditions (e.g. muscle contractions) will also negatively impact the measurements.  
