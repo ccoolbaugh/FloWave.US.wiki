@@ -163,8 +163,7 @@ New screen setting files are saved as a MATLAB file (.mat file extension). This 
 ## Brightness Mode (B-Mode) Recordings  
 The following video demonstrates how to create a custom screen setting file for a B-mode video recording:  
 
-  
-
+![UsSetup_BMode](https://cloud.githubusercontent.com/assets/13425133/21572463/a41e0560-ce9e-11e6-9d61-93a75c3b8e13.gif)    
 
 ***
 
@@ -175,10 +174,37 @@ FloWaveUS.m contains the primary commands needed to measure blood velocity and v
 **Disclaimer:** The accuracy of FloWave.US is highly susceptible to the quality of the ultrasound screen capture images. Careful selection of ultrasound settings (e.g. pulse repetition frequency, diameter zoom, probe frequency, etc.) is vital to increase the amount of information contained in the screen capture pixels and reduce error in the final calculated results. Motion artifacts due to probe movements or experimental conditions (e.g. muscle contractions) will also negatively impact the measurements.  
 
 <a name="StartFloWave"></a>
-## Starting FloWave.US
+## Starting FloWave.US  
+1. Open MATLAB.  
+2. Add the Source Code folder to the MATLAB path.  
+3. Type `FloWaveUS` in the command window prompt and press enter.  
+  * You will see instructions displayed in the command window prompt to help guide you throughout the analysis program.  
+4. Type the UsSetup file name (e.g. Settings.mat) in the command window prompt to load the ultrasound screen settings.  
+5. Choose the file director that contains the video you would like to analyze.  
+  * Browse for the folder and click Open when at the appropriate folder location. Do not click on an individual video file.  
+6. Type the filename and extension (e.g. Resting1.mov) of the video to be analyzed and press enter.  
+7. Inspect the first frame of the video and type the maximum value in the Doppler pulse wave time scale in the command prompt.  
+  * In the demo video, the maximum time value is 6 seconds. This is the amount of time required for the Doppler pulse wave spectrum to update to a completely new data set.  
+
+ 
+ 
 
 <a name="PixelScale"></a>
 ## Set Pixel Scaling Factors
+Interactive pixel scaling allows FloWave.US to adapt to different ultrasound settings (e.g. pulse repetition frequency, Doppler sweep speed, or diameter zoom) that may change during an experiment. FloWave.US will present an image of the on-screen calibration scale (e.g. velocity, time, diameter). The user will click on 2 points representing the extremes of the scale and enter a scaling factor between the points into the command prompt. The calibration function will calculate the scaling factor to convert the number of pixels into the unit of interest.  
+
+1. Enlarge the figure to better view the scale markings.  
+2. When you move the mouse, you will see a red cursor.  
+3. Align the cursor with a scale marking and click the left mouse button. Repeat this step to select a scale marking at the opposite side of the scale.  
+  * **Note:** Click on scale positions that are far apart. Choosing extreme positions will increase the number of pixels used in the calculation of the scaling factor.  
+4. A menu will appear on the left corner of the screen asking for the direction of the scale ("Vertical" or "Horizontal"). Click on the appropriate option and minimize the figure.  
+5. Type the scaling factor into the command prompt and press enter.  
+  * **Note:** The scaling factor is the value between the selected scale markings. For example, if you selected velocity position of -20 and 60 cm/s, the scaling factor would be 80. Enter only the integer value - the units are not needed.  
+6. Repeat the calibration steps for each figure/scale.  
+7. After the third scale, you can repeat the calibrations if needed (e.g. an incorrect scaling factor was entered). Type 'y' or 'n' into the command prompt to either repeat the calibrations or advance to the next step in the code, respectively.  
+
+  
+
 
 <a name="StartFrame"></a>
 ## Select the StartFrame for the Video
